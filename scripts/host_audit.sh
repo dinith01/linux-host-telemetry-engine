@@ -3,7 +3,9 @@
 
 set -euo pipefail
 
-LOG_DIR="logs"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+LOG_DIR="$(cd "$SCRIPT_DIR/../logs" && pwd)"
 LOG_FILE="$LOG_DIR/host_vitals.log"
 
 mkdir -p "$LOG_DIR"
@@ -28,11 +30,8 @@ get_disk_usage(){
 
 check_service_status() {
     local service_name="$1"
-    if systemctl is-active --quiet "$service_name"; then
-        echo "active"
-    else
-        echo "inactive"
-    fi 
+    systemctl is-active "$service_name" 2>/dev/null || true
+      
 }
 
 timestamp="$(date -Iseconds)"
