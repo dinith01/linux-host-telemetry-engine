@@ -15,8 +15,11 @@ if [[ ! -s "$LOG_FILE" ]] ; then
     exit 0
 fi
 
-tar -cvzf "$ARCHIVE_DIR/host_vitals_$TIMESTAMP.tar.gz" -C "$LOG_DIR" host_vitals.log  
-: > "$LOG_FILE"
+STAGING_FILE="$LOG_DIR/host_vitals_${TIMESTAMP}.log"
+mv "$LOG_FILE" "$STAGING_FILE"
 
-find "$ARCHIVE_DIR" -type f -name "*.tar.gz" -mtime +7 -delete
+tar -czf "$ARCHIVE_DIR/host_vitals_${TIMESTAMP}.tar.gz" -C "$LOG_DIR" "$(basename  "$STAGING_FILE")"
+rm -f "$STAGING_FILE"
+
+find "$ARCHIVE_DIR" -type f -name "host_vitals_*.tar.gz" -mtime +7 -delete
 
