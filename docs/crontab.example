@@ -1,0 +1,9 @@
+ # Example crontab entries for linux-host-telemetry-engine
+# Replace /path/to/linux-host-telemetry-engine with your actual repository path,
+# then add these lines using: crontab -e
+
+# Collect host vitals (CPU, RAM, disk, service status) every 5 minutes
+*/5 * * * * /path/to/linux-host-telemetry-engine/scripts/host_audit.sh >> /path/to/linux-host-telemetry-engine/logs/cron_errors.log 2>&1
+
+# Archive and rotate telemetry logs daily at 23:55
+55 23 * * * /path/to/linux-host-telemetry-engine/scripts/backup_logs.sh >> /path/to/linux-host-telemetry-engine/logs/cron_errors.log 2>&1
